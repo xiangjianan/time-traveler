@@ -1,0 +1,3 @@
+# Cloudflare Pages SPA 回退：未匹配静态资源的路径交给前端路由
+# /api/* 由 Pages Functions 处理（优先级高于此回退，不受影响）
+/*    /index.html   200
