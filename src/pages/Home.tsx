@@ -56,7 +56,7 @@ export default function Home() {
     <div className="relative min-h-screen bg-gradient-to-b from-slate-950 via-[#0d1024] to-slate-950 text-slate-100">
       <Starfield />
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-2xl flex-col px-5 py-8 sm:px-8">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-2xl flex-col px-5 pb-8 pt-[calc(2.5rem+env(safe-area-inset-top))] sm:px-8">
         {/* 顶栏 */}
         <header className="mb-8 flex items-center justify-between">
           <button
