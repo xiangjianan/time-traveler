@@ -26,6 +26,12 @@ dist-ssr
 # Local LLM credentials
 .env
 
+# Local dev HTTPS cert (mkcert)
+certs/
+
 # Cloudflare Wrangler local state
 .wrangler
 .dev.vars
+
+# vite-plugin-pwa dev artifacts
+dev-dist/

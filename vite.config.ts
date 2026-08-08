@@ -1,6 +1,8 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv, type Plugin } from "vite"
+import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
 import { inspectAttr } from 'kimi-plugin-inspect-react'
 import {
   DEFAULT_BASE_URL,
@@ -69,10 +71,45 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, __dirname, ''))
   return {
     base: './',
-    plugins: [inspectAttr(), react(), storyApi()],
+    plugins: [
+      inspectAttr(),
+      react(),
+      storyApi(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        injectRegister: 'auto',
+        includeAssets: ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png'],
+        manifest: {
+          name: '时空旅人 · 文字冒险',
+          short_name: '时空旅人',
+          description: '大模型驱动的历史穿越文字冒险',
+          theme_color: '#0a0a0f',
+          background_color: '#0a0a0f',
+          display: 'standalone',
+          orientation: 'portrait',
+          lang: 'zh-CN',
+          start_url: '/',
+          scope: '/',
+          icons: [
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+            { src: 'icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          ],
+        },
+        devOptions: {
+          enabled: true,
+        },
+      }),
+    ],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
+      },
+    },
+    server: {
+      https: {
+        key: readFileSync(path.resolve(__dirname, 'certs/dev.key')),
+        cert: readFileSync(path.resolve(__dirname, 'certs/dev.crt')),
       },
     },
   }

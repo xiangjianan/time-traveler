@@ -78,7 +78,11 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  html,
+  body,
+  #root {
+    @apply text-foreground;
+    /* 深黑底：避免 iOS 状态栏/顶部安全区与橡皮筋回弹时露出白色 body 背景 */
+    background-color: #020617;
   }
 }
