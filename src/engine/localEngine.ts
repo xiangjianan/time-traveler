@@ -167,33 +167,56 @@ const CONTINUATIONS: ContinuationDef[] = [
 ]
 
 const ENDINGS: { text: string; tone: string }[] = [
-  { text: '尘埃落定。你把{item}永远留在了这个时代——有些力量不该被任何人掌握。{npc}在送别时欲言又止，最终只是郑重一揖。时空的裂缝在你身后合拢前，你回头望了一眼{place}的灯火。这段历史不会记载你的名字，但你改写了它的走向。【结局：无名之辈】', tone: 'triumph' },
-  { text: '真相大白的那一夜，{threat}的阴谋在你手中瓦解，但代价是{npc}永远倒在了{place}的晨光里。你抱着{item}站在时空裂缝前，第一次犹豫要不要回去。最终你把这段记忆连同遗物一起带走——这是你能为他做的唯一一件事。【结局：带不走的故友】', tone: 'bitter' },
-  { text: '你机关算尽，却在最后一步棋看错了人心。{npc}笑着收起{item}，向你揭穿了这场从头到尾的骗局。但就在他转身离去时，时空裂缝毫无征兆地开启——你带着满肚子不甘被抛回了原来的世界。史书工笔如常，只有你知道那个微笑背后的真相。【结局：棋差一着】', tone: 'ironic' },
-  { text: '当回到自己时代的机会终于出现，你却松开了手。这里有未了的事、放不下的人，还有一段已经开始的人生。{npc}惊诧地看着你收起{item}、转身走回{place}的烟火深处。从此，史书的字缝间多了一个查无来处的传说。【结局：此心安处】', tone: 'stay' },
+  { text: '尘埃落定。你把{item}永远留在了这个时代——有些力量不该被任何人掌握，包括你自己。当{threat}的阴谋在你手中土崩瓦解，{place}的天空第一次显出真正的清明。{npc}在送别时欲言又止，最终只是郑重一揖，那个动作里盛着太多无法言说的东西。你没有留下名字，也没有带走任何凭证。时空的裂缝在你身后缓缓合拢前，你回头望了最后一眼{place}的万家灯火——它们会照常亮起、熄灭，再亮起，仿佛什么都不曾发生。可你清楚，这条时间线的走向，已经因为一个不该出现的人，悄悄拐进了另一条河道。史书不会记载你，但风会记得，雨会记得，那个曾在阴影里为你挡过一箭的人，会用余生记得。【结局：无名之辈】', tone: 'triumph' },
+  { text: '真相大白的那一夜，{threat}的阴谋在你手中瓦解，可代价是{npc}永远倒在了{place}的晨光里。你跪在他身旁，怀里那件染血的{item}变得滚烫，又一点点冷下去。他想说的最后一句话被风吞没，只留下一个没能完成的口型。你抱着{item}站在时空裂缝前，第一次认真地犹豫要不要回去——回到那个安全、平淡、却没有他的世界。最终你把这段记忆连同遗物一起带走，不是因为释怀，而是因为这是你唯一能为他做的事。晨雾漫上来，遮住了{place}的轮廓，也遮住了你脸上来不及擦去的痕迹。从此你的时间里多了一道裂缝，别人看不见，却每逢雨夜都在隐隐作痛。【结局：带不走的故友】', tone: 'bitter' },
+  { text: '你机关算尽，却在最后一步棋看错了人心。{npc}笑着收起{item}，向你揭穿了这场从头到尾的骗局——原来你所以为的每一次死里逃生，都不过是他精心安排的桥段。愤怒、屈辱、不甘一齐涌上喉头，可你连质问的机会都没有。就在他转身离去的那一瞬，时空裂缝毫无征兆地开启，像一只不耐烦的手，把你连人带满腹的憋屈一起抛回了原来的世界。你重重跌回熟悉的房间，{item}、{place}、{npc}那个意味深长的微笑，统统消失得无影无踪。第二天你翻开史书，字里行间工笔如常，没有一行提到你。只有你自己知道，那段历史背后藏着一个你至今没想通的真相——而它，或许永远没有答案了。【结局：棋差一着】', tone: 'ironic' },
+  { text: '当回到自己时代的机会终于出现，那道熟悉的裂缝就在眼前静静张开，你却松开了手。这里有未了的事、放不下的人，还有一段已经真真切切开始的人生，比任何"回去"都更像是活着。{npc}惊诧地看着你收起{item}、转身走回{place}的烟火深处，半天只挤出一句话："你想清楚了？"你没有回头，只是点了点头。从此，史书的字缝间多了一个查无来处的传说：有人说见过一个装束古怪的异乡人，有人说他握着能改天换地的宝物，却谁也说不清他究竟从哪来、往哪去。你把自己活成了{place}最深的一个秘密，与这个时代一起老去。偶尔夜深，你会摸出那件{item}摩挲片刻，然后笑着把它收回怀里——此心安处，便是故乡。【结局：此心安处】', tone: 'stay' },
 ]
 
 const CHOICE_POOL: { label: (s: LocalState) => string; hint: string }[] = [
-  { label: (s) => `正面质问${s.npcShort}`, hint: '胆识可能换来真相，也可能招来杀机' },
-  { label: (s) => `暗中调查${s.itemShort}的来历`, hint: '真相往往藏在细节里' },
-  { label: (s) => `先离开${s.placeShort}避避风头`, hint: '退路未必真的安全' },
-  { label: (s) => `设法与${s.npcShort}做一笔交易`, hint: '各取所需，但人心难测' },
-  { label: (s) => `把${s.itemShort}献给${s.threatShort}邀功`, hint: '一张危险的投名状' },
-  { label: (s) => `毁掉${s.itemShort}以绝后患`, hint: '有些秘密不该重见天日' },
-  { label: () => `假意顺从，暗中记下一切`, hint: '活下去，才有机会翻盘' },
-  { label: (s) => `声东击西，引开${s.threatShort}`, hint: '风险越高，回报越大' },
+  { label: (s) => `正面质问${s.npcShort}`, hint: '当面摊牌或能逼出真相，但对方的底牌无人知晓' },
+  { label: (s) => `暗中调查${s.itemShort}的来历`, hint: '顺藤摸瓜也许触及核心，幕后之人或已察觉你的动静' },
+  { label: (s) => `先离开${s.placeShort}避避风头`, hint: '暂避锋芒换得喘息，退路上是否有人等候尚未可知' },
+  { label: (s) => `设法与${s.npcShort}做一笔交易`, hint: '各取所需看似双赢，对方真正想要的却藏在话外' },
+  { label: (s) => `把${s.itemShort}献给${s.threatShort}邀功`, hint: '一张投名状换来靠山，背叛的代价却在暗中悄然累积' },
+  { label: (s) => `毁掉${s.itemShort}以绝后患`, hint: '斩断祸根或能脱身，被毁之物背后还牵连着谁仍是谜' },
+  { label: () => `假意顺从，暗中记下一切`, hint: '隐忍蛰伏伺机而动，真假难辨间你或许已被反向试探' },
+  { label: (s) => `声东击西，引开${s.threatShort}`, hint: '诱敌深入制造破绽，被引开的目标可能比想象更难缠' },
 ]
 
-/** 细节句池：为每段剧情追加一处神态、感官或心理描写，增强故事感 */
+/** 细节句池：为每段剧情追加一处神态、感官或心理描写，增强故事感，亦用于补足字数 */
 const DETAILS: string[] = [
-  '你注意到{npc}说这话时，指尖一直在无意识地摩挲着衣角——那是强作镇定的人才有的小动作。',
-  '远处更声隐隐传来，你忽然意识到，自己对这个时代的了解全都来自书本，而书本从没告诉过你，置身其中是这种滋味。',
-  '风从{place}的缝隙里灌进来，你攥了攥拳。不管接下来要面对什么，你已经没有置身事外的余地了。',
-  '{npc}的眼神在你和{item}之间来回扫了两遍，像是在重新掂量你的分量，也像是在下一个很大的决心。',
-  '你的心跳得厉害。历史的洪流就在耳边轰隆作响，而你——一个本不该存在的异乡人——正站在漩涡的正中央。',
-  '这一刻你忽然想起，史书里只记载了结局，却从未写过这些人此刻脸上的表情。而你正在看着。',
-  '汗水顺着你的脊背滑下。{threat}的阴影仍在不远处游荡，任何一步走错，都可能让你永远留在这个时代。',
-  '你不动声色地把{item}往怀里又掖了掖。直觉告诉你，接下来的每一步，都比刚才更危险。',
+  '你注意到{npc}说这话时，指尖一直在无意识地摩挲着衣角——那是强作镇定的人才有的小动作。这让你隐约确信：他知道得远比说出口的多。',
+  '远处更声隐隐传来，你忽然意识到，自己对这个时代的了解全都来自书本，而书本从没告诉过你，置身其中是这种滋味——连空气都沉甸甸地压在皮肤上。',
+  '风从{place}的缝隙里灌进来，你攥了攥拳。不管接下来要面对什么，你已经没有置身事外的余地了；退路，早在你落地的那一刻就已断绝。',
+  '{npc}的眼神在你和{item}之间来回扫了两遍，像是在重新掂量你的分量，也像是在下一个很大的决心。那种目光让你后背发凉。',
+  '你的心跳得厉害。历史的洪流就在耳边轰隆作响，而你——一个本不该存在的异乡人——正站在漩涡的正中央，稍有不慎就会被吞得骨头都不剩。',
+  '这一刻你忽然想起，史书里只记载了结局，却从未写过这些人此刻脸上的表情。而你正在看着，看着一段尚未被书写的历史在眼前发抖。',
+  '汗水顺着你的脊背滑下。{threat}的阴影仍在不远处游荡，任何一步走错，都可能让你永远留在这个时代，变成一具无人认领的尸首。',
+  '你不动声色地把{item}往怀里又掖了掖。直觉告诉你，接下来的每一步，都比刚才更危险；而你能完全信任的人，或许一个都没有。',
+  '灯火摇曳，把{npc}的影子拉得忽长忽短，像一头蛰伏的兽。你忽然分不清，眼前这个人究竟是引你出渊的绳，还是推你入坑的手。',
+  '{place}的喧嚣隔着层层墙壁传来，恍如隔世。你深吸一口气，把恐惧压回心底——在这里，犹豫一瞬，代价可能就是再也回不去。',
+]
+
+/** 发展段池：为每回追加一段含对话与冲突升级的正文，确保达到字数与小说感 */
+const DEVELOPMENTS: string[] = [
+  '{npc}忽然按住你的肩膀，压低声音：「别出声，跟我来。」你还没反应过来，{threat}的呼喝声已在街角炸响。他猛地把你拽进阴影，指节发白地扣住你的手腕，眼神里没有半点玩笑：「你手里那{item}，今晚之前必须有个去处，否则明天的太阳你见不到。」',
+  '「你究竟从哪来的？」{npc}盯着你古怪的衣着，语气骤然凌厉，手已悄悄摸向腰间。你张口想编个借口，喉咙却像被什么堵住。与此同时，{threat}整齐的脚步声正从长街另一头包抄过来，火把的光一跳一跳地舔近。',
+  '{npc}将{item}塞进你怀里，语速飞快：「听着，这东西绝不能落在{threat}手里，否则你我都没命。」他的手在发抖，分不清是恐惧还是压抑的愤怒。你触到{item}的瞬间，掌心传来一阵不属于这个时代的冰凉——它似乎认得你。',
+  '四周陡然安静得可怕，连风都屏住了呼吸。{npc}贴近你耳畔，气息灼热：「他们已经知道你在这里。要么跟我走，要么——」话音未落，一截断箭钉在你脚边的木板上，尾羽还在嗡嗡颤动，离你的靴尖不过一寸。',
+  '「成交？」{npc}伸出手，脸上的笑意却没达眼底。你握住{item}的指尖发凉——这分明是一场赌局，而筹码是你这条本就不属于这里的命。窗外，{threat}的灯火一盏接一盏亮起，像一张正在收紧的网，一寸寸吃掉你们最后的退路。',
+  '{npc}退后半步，重新打量你，像在估量一件来路不明的货物：「既然{item}选中了你，那我也只能信命。」他冷笑一声，目光扫过你陌生的装束，「但记住，在这座城里，信错一个人的代价，你这条命付不起第二次。」',
+  '你还没喘匀气，{npc}已挡在你身前，冲黑暗低喝：「是我的人。」对方迟疑了一瞬，刀光却没收回。{threat}的包围网迟迟没有合拢——他们在等，等一个你看不见的人发话，而那个人，似乎比你更想要你怀里的{item}。',
+  '「来不及解释了。」{npc}一把扯下你身上最惹眼的物件，用一件旧斗篷将你从头裹到脚：「{threat}不会给你第二次机会。从现在起，照我说的做，多一个字都别说。」斗篷上有陈年的血腥气，你不知道它的上一任主人遭遇了什么。',
+  '{npc}忽然停下，侧耳听了听，脸色骤变：「不对，人比我想的多。」他回头看你，眼里闪过一丝你读不懂的复杂：「你带来的不只是{item}，还有一整笔旧账。现在想抽身，已经晚了。」远处，{threat}的号角声闷雷般滚过夜空。',
+  '你刚想开口，{npc}却先笑了，笑得有些苦：「别问我是敌是友——在这件事里，没有谁能说得清。」他指了指你手里的{item}，又指了指{place}深处的黑暗：「真正的麻烦，还在那儿等着。而我们，只能往前走。」',
+]
+
+/** 结局收束段池：终章追加一段余韵收尾，凑足字数与情感落点 */
+const CLOSINGS: string[] = [
+  '尘埃落定后，你独自站在{place}的废墟间，风里还残留着{item}的气息。这段日子里的每一张面孔——{npc}的笑、{threat}的狠——都将在你记忆里盘桓很久很久。',
+  '你回头望了最后一眼{place}。{npc}没有来送行，只在远处驻足，朝你微微颔首。有些告别无需言语，而{item}的重量，你将用余生去掂量。',
+  '{place}的喧嚣渐渐远去，像一场终于醒来的长梦。你攥紧{item}，指尖触到的不是冰冷，而是无数个被改写的命运留下的余温。',
 ]
 
 export interface LocalState {  era: EraDef
@@ -248,6 +271,43 @@ function buildChoices(s: LocalStateInternal, count: number): StoryChoice[] {
   return picked
 }
 
+/** 从数组中不重复地抽取 count 项；传入 used 可跨次调用继续去重 */
+function pickDistinct<T>(arr: T[], count: number, used?: Set<number>): T[] {
+  const indices = arr.map((_, i) => i).filter((i) => !used?.has(i))
+  const out: T[] = []
+  while (out.length < count && indices.length > 0) {
+    const p = randInt(indices.length)
+    const idx = indices.splice(p, 1)[0]
+    used?.add(idx)
+    out.push(arr[idx])
+  }
+  return out
+}
+
+/** 统计非空白字符数，用作正文字数门槛 */
+function charCount(text: string): number {
+  return text.replace(/\s+/g, '').length
+}
+
+/**
+ * 组装一回正文：以 lead 段落开场，拼入 developments 段发展段，
+ * 再用细节段循环补足至 500 字以上，段落之间以空行（\n\n）分隔。
+ */
+function buildSceneText(state: LocalStateInternal, lead: string[], developments: number): string {
+  const paragraphs = [...lead]
+  for (const t of pickDistinct(DEVELOPMENTS, developments)) {
+    paragraphs.push(fill(t, state))
+  }
+  const usedDetail = new Set<number>()
+  let guard = 0
+  while (charCount(paragraphs.join('')) < 500 && guard++ < 60) {
+    const picks = pickDistinct(DETAILS, 1, usedDetail)
+    if (picks.length === 0) break
+    paragraphs.push(fill(picks[0], state))
+  }
+  return paragraphs.join('\n\n')
+}
+
 export function createOpening(excludeEra?: string): { scene: StoryScene; state: LocalStateInternal } {
   let era = pick(ERAS)
   let guard = 0
@@ -274,7 +334,8 @@ export function createOpening(excludeEra?: string): { scene: StoryScene; state: 
   const scene: StoryScene = {
     era: era.era,
     location: state.place,
-    scene: fill(pick(era.openings), state) + fill(pick(DETAILS), state),
+    scene: buildSceneText(state, [fill(pick(era.openings), state)], 3),
+    summary: `你坠入${era.era}，身揣一件来历不明的要紧物件，被卷入一场追杀。`,
     choices: buildChoices(state, 3 + randInt(2)),
     turn: 1,
     ending: false,
@@ -298,7 +359,8 @@ export function continueStory(
     const scene: StoryScene = {
       era: state.era.era,
       location: state.place,
-      scene: fill(ending.text, state),
+      scene: buildSceneText(state, [fill(ending.text, state), fill(pick(CLOSINGS), state)], 0),
+      summary: '旅程终结，你的选择为这段历史画上句点。',
       choices: [],
       turn: state.turn,
       ending: true,
@@ -314,7 +376,8 @@ export function continueStory(
   const scene: StoryScene = {
     era: state.era.era,
     location: state.place,
-    scene: fill(CONTINUATIONS[idx].text, state) + fill(pick(DETAILS), state),
+    scene: buildSceneText(state, [fill(CONTINUATIONS[idx].text, state)], 3),
+    summary: `你选择「${choiceLabel}」后局势骤变，那件物件的秘密牵出更大危机。`,
     choices: buildChoices(state, 3 + randInt(2)),
     turn: state.turn,
     ending: false,

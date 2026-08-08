@@ -1,4 +1,5 @@
 import type { StoryRequest, StoryScene } from './types'
+import { deriveSummary } from './gm'
 
 /**
  * 大模型引擎：请求开发服务器上的 /api/story，
@@ -17,6 +18,9 @@ export async function generateWithLLM(req: StoryRequest): Promise<StoryScene> {
   const data = (await res.json()) as StoryScene
   if (!data || typeof data.scene !== 'string' || !Array.isArray(data.choices)) {
     throw new Error('llm_bad_payload')
+  }
+  if (!data.summary || typeof data.summary !== 'string') {
+    data.summary = deriveSummary(data.scene)
   }
   return data
 }
