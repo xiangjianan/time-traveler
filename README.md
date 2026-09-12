@@ -1,85 +1,87 @@
-# 时空旅人 · 文字冒险
+# Time Traveler · A Text Adventure
 
-一款由大模型驱动的历史穿越文字冒险网页游戏。每次开局随机坠入一段历史时空（盛唐长安、凯撒遇刺当日的罗马、大航海的帆船、1927 年的上海……），每一段剧情都由大模型即时编织，你的每个选择都会改变故事走向，并在第 6 回合后迎来属于你的结局。
+**English** | [简体中文](README.zh-CN.md)
 
-## 玩法规则
+A browser-based historical time-travel text adventure powered by large language models. Each run randomly drops you into a historical era (Chang'an at the height of the Tang, Rome on the day of Caesar's assassination, a sailing ship in the Age of Exploration, Shanghai in 1927 …). Every scene is woven on the fly by the LLM, every choice you make changes where the story goes, and after turn 6 an ending of your own awaits.
 
-- **开局**：随机时代 + 随机地点 + 随机突发事件，开局即卷入冲突。
-- **回合**：每回合提供 3–4 个方向各异的选项（周旋 / 硬闯 / 暗查 / 交易……），剧情承接上一次选择的后果持续递进，每段 250–400 字，含感官细节与人物对话。
-- **终章**：第 6 回合起剧情可能自然收束，第 9 回合强制结局，结局有多种走向（凯旋 / 遗憾 / 反讽 / 留下）。
-- **日志**：页面底部可展开冒险日志，回顾每一回的剧情与你的选择。
+## How to Play
 
-## 本地部署
+- **Opening**: random era + random location + random incident — you're thrown into conflict from the start.
+- **Turns**: each turn offers 3–4 options pointing in different directions (negotiate / force your way in / investigate quietly / make a deal …). The story keeps building on the consequences of your last choice; each segment runs 250–400 characters and includes sensory detail and dialogue.
+- **Finale**: from turn 6 the story may naturally converge; turn 9 forces an ending. Endings come in several flavors (triumph / regret / irony / staying).
+- **Log**: an adventure log at the bottom of the page can be expanded to review each turn's story and your choices.
 
-### 环境要求
+## Local Setup
 
-- Node.js 20 及以上
-- npm 10 及以上
+### Requirements
 
-### 安装与启动
+- Node.js 20 or later
+- npm 10 or later
+
+### Install & Run
 
 ```bash
-# 1. 进入项目目录
+# 1. Enter the project directory
 cd time-traveler
 
-# 2. 安装依赖（首次）
+# 2. Install dependencies (first time)
 npm install
 
-# 3. 配置大模型（见下节，可选但推荐）
+# 3. Configure the LLM (see the next section; optional but recommended)
 
-# 4. 启动开发服务器
+# 4. Start the dev server
 npm run dev
 ```
 
-启动后访问终端输出的地址（默认 http://localhost:5173）。如需指定端口：
+Once started, visit the address printed in the terminal (default http://localhost:5173). To use a specific port:
 
 ```bash
 npm run dev -- --port 7300
 ```
 
-### 其他命令
+### Other Commands
 
-| 命令 | 作用 |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | 启动开发服务器（热更新，含大模型接口） |
-| `npm run build` | 类型检查 + 生产构建，输出到 `dist/` |
-| `npm run preview` | 本地预览生产构建（**注意：此模式没有大模型接口**，见下文「生产部署」） |
+| `npm run dev` | Starts the dev server (hot reload, includes the LLM API) |
+| `npm run build` | Type check + production build, output to `dist/` |
+| `npm run preview` | Preview the production build locally (**note: this mode has no LLM API**, see "Production Deployment" below) |
 
-## 大模型配置
+## LLM Configuration
 
-### 工作原理
+### How It Works
 
-游戏采用三层架构，API Key 只存在于服务端，不会进入浏览器：
+The game uses a three-layer architecture; the API key exists only on the server side and never reaches the browser:
 
 ```
-浏览器 (React)  →  POST /api/story  →  Vite 中间件（持有 Key）  →  大模型 API
-                  同源请求             vite.config.ts            OpenAI 兼容接口
+Browser (React)  →  POST /api/story  →  Vite middleware (holds the Key)  →  LLM API
+                  same-origin request     vite.config.ts                     OpenAI-compatible API
 ```
 
-- 前端 `src/engine/llm.ts` 只向同源 `/api/story` 发送 `{choice, history, turn}`。
-- Vite 中间件（`vite.config.ts` 中的 `storyApi` 插件）拼接 GM 系统提示词，调用 OpenAI 兼容的 `chat/completions` 接口，提取 JSON 剧情返回。
-- 任何一步失败，前端自动回退到**内置本地故事引擎**（12 个时代卡池 + 续写模板），游戏不会中断，页面右上角徽章会显示当前使用的引擎。
+- The frontend `src/engine/llm.ts` only sends `{choice, history, turn}` to the same-origin `/api/story`.
+- The Vite middleware (the `storyApi` plugin in `vite.config.ts`) assembles the GM system prompt, calls an OpenAI-compatible `chat/completions` endpoint, and returns the extracted JSON story.
+- If any step fails, the frontend automatically falls back to the **built-in local story engine** (a card pool of 12 eras + continuation templates), so the game never interrupts; a badge in the top-right corner shows which engine is currently in use.
 
-### 配置文件
+### Configuration File
 
-在项目根目录创建 `.env`（可直接复制模板）：
+Create `.env` in the project root (you can copy the template directly):
 
 ```bash
 cp .env.example .env
 ```
 
-`.env` 支持三个变量：
+`.env` supports three variables:
 
-| 变量 | 必填 | 默认值 | 说明 |
+| Variable | Required | Default | Description |
 |---|---|---|---|
-| `LLM_API_KEY` | 是 | 无 | 你的大模型 API Key |
-| `LLM_BASE_URL` | 否 | `https://api.moonshot.cn/v1` | OpenAI 兼容接口地址 |
-| `LLM_MODEL` | 否 | `kimi-k2-0905-preview` | 模型名称 |
+| `LLM_API_KEY` | Yes | none | Your LLM API key |
+| `LLM_BASE_URL` | No | `https://api.moonshot.cn/v1` | OpenAI-compatible API base URL |
+| `LLM_MODEL` | No | `kimi-k2-0905-preview` | Model name |
 
-常见服务商配置示例：
+Configuration examples for common providers:
 
 ```bash
-# 智谱 GLM（本项目实测推荐 glm-4-air，剧情质量明显优于免费的 glm-4-flash）
+# Zhipu GLM (in this project's testing, glm-4-air is recommended — story quality is clearly better than the free glm-4-flash)
 LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
 LLM_MODEL=glm-4-air
 
@@ -96,26 +98,26 @@ LLM_BASE_URL=https://api.openai.com/v1
 LLM_MODEL=gpt-4o-mini
 ```
 
-修改 `.env` 后**需要重启 `npm run dev`** 才能生效。
+After changing `.env`, **you must restart `npm run dev`** for the change to take effect.
 
-### 模型选择建议
+### Model Selection Tips
 
-叙事质量对模型能力比较敏感，实测结论：
+Narrative quality is fairly sensitive to model capability. Findings from real testing:
 
-- **推荐**：`glm-4-air`、`kimi-k2`、`deepseek-chat` 等主力模型——能遵守"剧情递进 + 250-400 字 + 对话与细节"的完整要求。
-- **不推荐**：各家免费 mini/flash 级小模型——容易复述前文、忽略字数和递进要求，剧情原地踏步。
+- **Recommended**: `glm-4-air`, `kimi-k2`, `deepseek-chat` and other flagship models — they can follow the complete requirements of "progressive story + 250–400 characters + dialogue and detail".
+- **Not recommended**: the free mini/flash-tier models from various providers — they tend to repeat earlier text, ignore the length and progression requirements, and the story stalls in place.
 
-### 安全说明
+### Security Notes
 
-- `.env` 已加入 `.gitignore`，不会被提交到版本库。
-- API Key 仅在服务端使用，前端 bundle 中不包含任何凭据。
-- 不要在公开渠道（聊天、截图、issue）中泄露 Key；如已泄露请立即到服务商控制台轮换。
+- `.env` is listed in `.gitignore` and will not be committed to the repository.
+- The API key is used only on the server side; the frontend bundle contains no credentials.
+- Never leak the key in public channels (chats, screenshots, issues); if it has leaked, rotate it immediately in your provider's console.
 
-## 接口契约
+## API Contract
 
 `POST /api/story`
 
-请求体：
+Request body:
 
 ```json
 {
@@ -125,7 +127,7 @@ LLM_MODEL=gpt-4o-mini
 }
 ```
 
-响应体（同时也是前端渲染与 Widget 版本共用的剧情 schema）：
+Response body (also the story schema shared by the frontend rendering and the Widget version):
 
 ```json
 {
@@ -140,32 +142,32 @@ LLM_MODEL=gpt-4o-mini
 }
 ```
 
-错误码：`405` 方法不允许；`501` 未配置 Key（前端回退本地引擎）；`502` 上游大模型调用失败（前端回退本地引擎）。
+Error codes: `405` method not allowed; `501` key not configured (the frontend falls back to the local engine); `502` upstream LLM call failed (the frontend falls back to the local engine).
 
-## 生产部署
+## Production Deployment
 
-`npm run build` 输出的 `dist/` 是纯静态站点，可部署到任意静态托管（Vercel / Netlify / GitHub Pages）。**但请注意**：`/api/story` 是 Vite 开发服务器中间件，只存在于 `npm run dev` 中。静态部署后大模型接口不可用，游戏会自动以本地故事引擎运行。若要在生产环境使用大模型，需要将 `vite.config.ts` 中 `storyApi` 的逻辑迁移为一个独立的后端服务（Node/Express、Serverless Function 均可，约 80 行代码），并让前端请求指向该服务地址。
+The `dist/` produced by `npm run build` is a purely static site that can be deployed to any static host (Vercel / Netlify / GitHub Pages). **But note**: `/api/story` is a Vite dev-server middleware that only exists under `npm run dev`. On a static deployment the LLM API is unavailable and the game automatically runs on the local story engine. To use an LLM in production, port the `storyApi` logic from `vite.config.ts` into a standalone backend service (Node/Express or a Serverless Function both work, roughly 80 lines of code), and point the frontend requests at that service's address.
 
-## 项目结构
+## Project Structure
 
 ```
 time-traveler/
-├── index.html                  # 入口页面
-├── vite.config.ts              # Vite 配置 + /api/story 大模型中间件 + GM 提示词
-├── .env.example                # 配置模板（复制为 .env 后填写）
+├── index.html                  # Entry page
+├── vite.config.ts              # Vite config + /api/story LLM middleware + GM prompt
+├── .env.example                # Config template (copy to .env and fill in)
 ├── src/
-│   ├── pages/Home.tsx          # 游戏主界面
-│   ├── hooks/useStoryGame.ts   # 游戏状态机（回合/历史/引擎切换/重试）
+│   ├── pages/Home.tsx          # Main game UI
+│   ├── hooks/useStoryGame.ts   # Game state machine (turns/history/engine switching/retry)
 │   ├── engine/
-│   │   ├── types.ts            # 剧情数据结构定义
-│   │   ├── llm.ts              # 大模型引擎（调用 /api/story）
-│   │   └── localEngine.ts      # 本地后备引擎（时代卡池 + 续写模板）
+│   │   ├── types.ts            # Story data structure definitions
+│   │   ├── llm.ts              # LLM engine (calls /api/story)
+│   │   └── localEngine.ts      # Local fallback engine (era card pool + continuation templates)
 │   └── components/
-│       ├── Starfield.tsx       # 时光尘埃粒子背景
-│       └── Typewriter.tsx      # 打字机叙事组件
-└── dist/                       # 生产构建输出（npm run build 生成）
+│       ├── Starfield.tsx       # Time-dust particle background
+│       └── Typewriter.tsx      # Typewriter narrative component
+└── dist/                       # Production build output (generated by npm run build)
 ```
 
-## 技术栈
+## Tech Stack
 
-React 19 + TypeScript + Vite 7 + Tailwind CSS 3（shadcn/ui 主题）+ 任意 OpenAI 兼容大模型。
+React 19 + TypeScript + Vite 7 + Tailwind CSS 3 (shadcn/ui theme) + any OpenAI-compatible LLM.
